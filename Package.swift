@@ -10,16 +10,16 @@ let package = Package(
         .watchOS(.v4)
     ],
     products: [
-        .library(name: "SyncKitCoreData", targets: ["SyncKit/CoreData"]),
-        .library(name: "SyncKitRealm", targets: ["SyncKit/Realm"]),
-        .library(name: "SyncKit_RealmSwift", targets: ["SyncKit/RealmSwift"])
+        .library(name: "SyncKitCoreData", targets: ["SyncKit_CoreData"]),
+        .library(name: "SyncKitRealm", targets: ["SyncKit_Realm"]),
+        .library(name: "SyncKit_RealmSwift", targets: ["SyncKit_RealmSwift"])
     ],
     dependencies: [
         .package(url: "https://github.com/realm/realm-swift", from: "20.0.0")
     ],
     targets: [
         .target(
-            name: "SyncKit/CoreData",
+            name: "SyncKit_CoreData",
             dependencies: [],
             path: "SyncKit/Classes/CoreData",
             resources: [
@@ -30,14 +30,14 @@ let package = Package(
             ]
         ),
          .target(
-            name: "SyncKit/Realm",
+            name: "SyncKit_Realm",
             dependencies: [
                 .product(name: "Realm", package: "realm-swift")
             ],
             path: "SyncKit/Classes/Realm"
         ),
         .target(
-            name: "SyncKit/RealmSwift",
+            name: "SyncKit_RealmSwift",
             dependencies: [
                 .product(name: "RealmSwift", package: "realm-swift")
             ],
